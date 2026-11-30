@@ -2162,15 +2162,16 @@
   <entry>
     <title>Install postgres from codes in linux</title>
     <url>/2024/06/30/postgresql/Install-postgres-from-codes-in-linux/</url>
-    <content><![CDATA[<p>First, we need to create a postgres user and add it to the sudo group</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">usermod -aG <span class="built_in">sudo</span> postgres <span class="comment"># 注意安全，云主机不要这么设置</span></span><br></pre></td></tr></table></figure>
-
-<h2 id="Get-codes"><a href="#Get-codes" class="headerlink" title="Get codes"></a>Get codes</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> --depth=1 https://git.postgresql.org/git/postgresql.git</span><br></pre></td></tr></table></figure>
-<p>Compile after installing dependencies</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install -y \</span><br><span class="line">  build-essential \</span><br><span class="line">  libreadline-dev \</span><br><span class="line">  zlib1g-dev \</span><br><span class="line">  flex \</span><br><span class="line">  bison \</span><br><span class="line">  libxml2-dev \</span><br><span class="line">  libxslt1-dev \</span><br><span class="line">  libssl-dev \</span><br><span class="line">  libpam0g-dev \</span><br><span class="line">  libedit-dev \</span><br><span class="line">  libldap2-dev \</span><br><span class="line">  libicu-dev \</span><br><span class="line">  tcl-dev \</span><br><span class="line">  uuid-dev \</span><br><span class="line">  python3-dev \</span><br><span class="line">  libperl-dev \</span><br><span class="line">  llvm-dev \</span><br><span class="line">  clang \</span><br><span class="line">  libperl-dev \</span><br><span class="line">  libpython3-dev \</span><br><span class="line">  libossp-uuid-dev \</span><br><span class="line">  systemtap-sdt-dev \</span><br><span class="line">  pkg-config</span><br><span class="line">./configure --enable-debug <span class="string">&#x27;CFLAGS=-O0 -g&#x27;</span> --enable-cassert --enable-depend --enable-dtrace --without-icu --with-llvm --prefix</span><br><span class="line">make</span><br><span class="line">make install</span><br></pre></td></tr></table></figure>
-<h2 id="Modify-environment-variables"><a href="#Modify-environment-variables" class="headerlink" title="Modify environment variables"></a>Modify environment variables</h2><p>create a configure file</p>
+    <content><![CDATA[<h2 id="Get-codes"><a href="#Get-codes" class="headerlink" title="Get codes"></a>Get codes</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> --depth=1 https://git.postgresql.org/git/postgresql.git</span><br></pre></td></tr></table></figure>
+<h2 id="Prepare"><a href="#Prepare" class="headerlink" title="Prepare"></a>Prepare</h2><ol>
+<li><p>Modify environment variables<br>create a configure file</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">~/.pg_env</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 设置当前使用的 PostgreSQL 安装路径</span></span><br><span class="line"><span class="built_in">export</span> PG_HOME=<span class="variable">$HOME</span>/pgsql</span><br><span class="line"><span class="built_in">export</span> PGDATA=<span class="variable">$HOME</span>/pgdata</span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PG_HOME</span>/bin:<span class="variable">$PATH</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=<span class="variable">$PG_HOME</span>/lib:<span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 可选：显示当前 PostgreSQL 版本</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;🔧 Loaded PG env: <span class="subst">$(pg_config --version)</span>&quot;</span></span><br><span class="line">在 ~/.bashrc 末尾加上这一行：</span><br><span class="line">[ -f ~/.pg_env ] &amp;&amp; <span class="built_in">source</span> ~/.pg_env</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>Installing dependencies</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install -y \</span><br><span class="line">  build-essential \</span><br><span class="line">  libreadline-dev \</span><br><span class="line">  zlib1g-dev \</span><br><span class="line">  flex \</span><br><span class="line">  bison \</span><br><span class="line">  libxml2-dev \</span><br><span class="line">  libxslt1-dev \</span><br><span class="line">  libssl-dev \</span><br><span class="line">  libpam0g-dev \</span><br><span class="line">  libedit-dev \</span><br><span class="line">  libldap2-dev \</span><br><span class="line">  libicu-dev \</span><br><span class="line">  tcl-dev \</span><br><span class="line">  uuid-dev \</span><br><span class="line">  python3-dev \</span><br><span class="line">  libperl-dev \</span><br><span class="line">  llvm-dev \</span><br><span class="line">  clang \</span><br><span class="line">  libperl-dev \</span><br><span class="line">  libpython3-dev \</span><br><span class="line">  libossp-uuid-dev \</span><br><span class="line">  systemtap-sdt-dev \</span><br><span class="line">  pkg-config</span><br></pre></td></tr></table></figure></li>
+</ol>
+<h2 id="Compile"><a href="#Compile" class="headerlink" title="Compile"></a>Compile</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">./configure --enable-debug &#x27;CFLAGS=-O0 -g&#x27; --enable-cassert --enable-depend --enable-dtrace --without-icu --with-llvm --prefix=$PG_HOME</span><br><span class="line">make</span><br><span class="line">make install</span><br></pre></td></tr></table></figure>
 <h2 id="initdb"><a href="#initdb" class="headerlink" title="initdb"></a>initdb</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">chown</span> -R postgres:postgres /usr/local/pgsql</span><br><span class="line">initdb</span><br></pre></td></tr></table></figure>
 <h2 id="start"><a href="#start" class="headerlink" title="start"></a>start</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">pg_ctl -D /usr/local/pgsql/data -l logfile start</span><br></pre></td></tr></table></figure>
 
@@ -2611,12 +2612,12 @@
   </entry>
   <entry>
     <title>Recovery in postgres</title>
-    <url>/2025/10/25/postgresql/Recovery/</url>
+    <url>/2025/10/24/postgresql/Recovery/</url>
     <content><![CDATA[<p>服务器启动时，第一个启动的进程是 postmaster（新版本为postgres）。postmaster 接着会生成 startup process（启动进程），startup process 负责在发生故障时进行数据恢复。</p>
 <blockquote>
 <p>startup process 是一个短暂的、一次性的进程，它的主要职责是在数据库启动时执行崩溃恢复或归档恢复。它完成它的工作后，就会退出。</p>
 </blockquote>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">postgres@lavm-bar1guved6:/root$ pg_controldata -D /home/postgres/pgdata/ |grep state</span><br><span class="line">Database cluster state:               in production</span><br><span class="line">postgres@lavm-bar1guved6:/root$ </span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gujinfei@jeff:~/codes/postgres$ pg_controldata -D $PGDATA|grep state</span><br><span class="line">Database cluster state:               in production</span><br><span class="line">Data checksum state is node-local:    no</span><br></pre></td></tr></table></figure>
 <p>一个正常停止的服务器会处于“已关闭”（shut down）状态；而一个未运行的服务器却显示为“生产中”（in production）状态，则表明发生了故障。在这种情况下，启动进程（startup process）将自动从在同一个 pg_control 文件中找到的最新完成的检查点（checkpoint）**的起始 LSN 处开始进行恢复。</p>
 <blockquote>
 <p>如果 PGDATA 目录中包含与备份相关的 backup_label 文件，则起始 LSN 位置会从该文件中获取。</p>
@@ -3600,7 +3601,7 @@
   </entry>
   <entry>
     <title>git</title>
-    <url>/2023/12/18/tools/git/</url>
+    <url>/2023/12/17/tools/git/</url>
     <content><![CDATA[<ol>
 <li>配置 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Jeffrey&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;jeffreyfly@icloud.com&quot;</span></span><br><span class="line">git config --global pull.rebase <span class="literal">true</span></span><br><span class="line">git config --global credential.helper store</span><br><span class="line">git config --global push.default simple</span><br><span class="line">git config --global -l</span><br></pre></td></tr></table></figure></li>
 <li>合并提交（本地未push） <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git status</span><br><span class="line">git add -u</span><br><span class="line">git commit --amend --no-edit</span><br></pre></td></tr></table></figure></li>
@@ -3626,7 +3627,13 @@
  <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git diff --name-only           # 工作区 ↔ 暂存区</span><br><span class="line">git diff --staged --name-only  # 暂存区 vs HEAD</span><br><span class="line">git diff HEAD --name-only      # 工作区 vs HEAD</span><br><span class="line">git diff origin/main HEAD --name-only  # 远端分支 vs HEAD</span><br></pre></td></tr></table></figure>
 </li>
 <li><p>更改作者</p>
- <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git commit --amend --author=&quot;Your Name &lt;your@email.com&gt;&quot;</span><br></pre></td></tr></table></figure></li>
+ <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git commit --amend --author=&quot;Your Name &lt;your@email.com&gt;&quot;</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>同步自己的fork到最新</p>
+ <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 获取官方仓库最新代码</span><br><span class="line">git fetch upstream</span><br><span class="line"></span><br><span class="line"># 切换到本地主分支</span><br><span class="line">git switch master</span><br><span class="line"></span><br><span class="line"># 将本地主分支更新到官方最新版本</span><br><span class="line">git merge --ff-only upstream/master</span><br><span class="line"></span><br><span class="line"># 将更新推送到自己的 fork</span><br><span class="line">git push origin master</span><br><span class="line"># 强行更新</span><br><span class="line">git fetch origin</span><br><span class="line">git push --force-with-lease origin master</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>查看某个文件最近一次提交的内容</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git log -1 -p -- path/to/file</span><br><span class="line"></span><br><span class="line">or</span><br><span class="line">git log -1 -- path/to/file</span><br><span class="line">git show &lt;commit-hash&gt; -- path/to/file</span><br><span class="line"></span><br></pre></td></tr></table></figure></li>
 </ol>
 ]]></content>
       <categories>
@@ -3889,5 +3896,93 @@
       <categories>
         <category>postgresql-source</category>
       </categories>
+  </entry>
+  <entry>
+    <title>postgres调试</title>
+    <url>/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/</url>
+    <content><![CDATA[<ol>
+<li>gdb挂载主进程</li>
+</ol>
+<ul>
+<li>启动  <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
+<li>设置断点  <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
+  Postmaster 还会创建其他子进程，因此未必第一次就跟到 startup。<code>detach-on-fork off</code> 会保留这些进程，<code>schedule-multiple on</code> 允许它们继续运行。命中 StartupProcessMain 后，可以设置：  <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
+  查看切换gdb管理的进程：  <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></li>
+</ul>
+<ol start="2">
+<li>gdb attach</li>
+</ol>
+<ul>
+<li>修改代码后编译安装、启动<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
+<li>查找attach 进程，比如startup<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
+然后<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
+</ul>
+]]></content>
+  </entry>
+  <entry>
+    <title>wal日志解析</title>
+    <url>/2026/11/21/postgresql/wal%E6%97%A5%E5%BF%97%E8%A7%A3%E6%9E%90/</url>
+    <content><![CDATA[<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF7C8, prev 0/016EF740, desc: CHECKPOINT_REDO wal_level replica; checksums onrmgr: Standby     len (rec/tot):     54/    54, tx:        656, lsn: 0/016EF7F0, prev 0/016EF7C8, desc: RUNNING_XACTS nextXid 657 latestCompletedXid 655 oldestRunningXid 656; 1 xacts: 656</span><br><span class="line">rmgr: XLOG        len (rec/tot):    130/   130, tx:        656, lsn: 0/016EF828, prev 0/016EF7F0, desc: CHECKPOINT_ONLINE redo 0/016EF7C8; tli 1; prev tli 1; fpw true; wal_level replica; logical decoding false; xid 0:657; oid 20192; multi 1; offset 1; oldest xid 656 in DB 1; oldest multi 1 in DB 1; oldest/newest commit timestamp xid: 0/0; oldest running xid 656; checksums on; onlinermgr: Database    len (rec/tot):     42/    42, tx:        656, lsn: 0/016EF8B0, prev 0/016EF828, desc: CREATE_FILE_COPY copy dir 1663/1 to 1663/4rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF8E0, prev 0/016EF8B0, desc: CHECKPOINT_REDO wal_level replica; checksums on</span><br></pre></td></tr></table></figure>
+<h2 id="通用字段"><a href="#通用字段" class="headerlink" title="通用字段"></a>通用字段</h2><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rmgr</code></td>
+<td>WAL 资源管理器，决定由哪组代码解析和回放这条记录。</td>
+</tr>
+<tr>
+<td><code>len (rec/tot)</code></td>
+<td><code>rec</code> 是扣除整页镜像（FPI）数据后的记录长度，<code>tot</code> 是记录总长度，单位都是字节。</td>
+</tr>
+<tr>
+<td><code>tx</code></td>
+<td>WAL 记录头里的事务 ID（<code>xl_xid</code>）。</td>
+</tr>
+<tr>
+<td><code>lsn</code></td>
+<td>本条 WAL 记录的起始位置。</td>
+</tr>
+<tr>
+<td><code>prev</code></td>
+<td>WAL 流中上一条记录的起始位置。</td>
+</tr>
+<tr>
+<td><code>desc</code></td>
+<td>WAL 记录的类型及其专用字段。</td>
+</tr>
+</tbody></table>
+<h2 id="RUNNING-XACTS-专用字段"><a href="#RUNNING-XACTS-专用字段" class="headerlink" title="RUNNING_XACTS 专用字段"></a>RUNNING_XACTS 专用字段</h2><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>RUNNING_XACTS</code></td>
+<td>记录采集时的在运行事务状态。</td>
+</tr>
+<tr>
+<td><code>nextXid</code></td>
+<td>采集时下一个待分配的 XID。</td>
+</tr>
+<tr>
+<td><code>latestCompletedXid</code></td>
+<td>采集时已结束事务的 XID 高水位，提交和回滚都算结束。</td>
+</tr>
+<tr>
+<td><code>oldestRunningXid</code></td>
+<td>采集时仍在运行的最老顶层事务 XID。若没有已分配 XID 的运行事务，则取 <code>nextXid</code>。</td>
+</tr>
+<tr>
+<td><code>N xacts</code></td>
+<td>记录中列出的运行中顶层事务数量及其 XID。子事务单独列出。</td>
+</tr>
+</tbody></table>
+]]></content>
   </entry>
 </search>

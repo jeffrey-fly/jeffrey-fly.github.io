@@ -1,3 +1,8 @@
+https://jeffly.cc/2023/12/17/tools/git/
+https://jeffly.cc/2026/11/21/postgresql/wal%E6%97%A5%E5%BF%97%E8%A7%A3%E6%9E%90/
+https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/
+https://jeffly.cc/2025/10/24/postgresql/Recovery/
+https://jeffly.cc/2024/06/30/postgresql/Install-postgres-from-codes-in-linux/
 https://jeffly.cc/2026/01/16/database/BTree-vs-LSMTree/
 https://jeffly.cc/2026/07/17/postgresql-source/LSN-in-WAL/
 https://jeffly.cc/2026/05/06/database/Implement-B-link-Tree-using-cplusplus/
@@ -25,7 +30,6 @@ https://jeffly.cc/2022/06/20/python/python-tricks/
 https://jeffly.cc/2026/02/10/tools/How-to-use-openclaw/
 https://jeffly.cc/2026/01/10/tools/Win11%E4%B8%8B%E4%BD%BF%E7%94%A8wsl/
 https://jeffly.cc/2023/11/06/tools/docker-compose/
-https://jeffly.cc/2023/12/18/tools/git/
 https://jeffly.cc/2024/05/11/tools/hello-world/
 https://jeffly.cc/2025/11/04/tools/how-to-use-omnigraffle/
 https://jeffly.cc/2025/07/31/tools/wordpress/
@@ -37,13 +41,11 @@ https://jeffly.cc/2025/04/04/postgresql/Checkpoint/
 https://jeffly.cc/2025/12/22/postgresql/Distinct-Values/
 https://jeffly.cc/2025/12/17/postgresql/Extended-Query-Protocol/
 https://jeffly.cc/2025/12/01/postgresql/GiST/
-https://jeffly.cc/2024/06/30/postgresql/Install-postgres-from-codes-in-linux/
 https://jeffly.cc/2025/09/06/postgresql/LWLock-in-postgres/
 https://jeffly.cc/2025/09/03/postgresql/Lock/
 https://jeffly.cc/2025/02/28/postgresql/Logging/
 https://jeffly.cc/2025/12/19/postgresql/NULL-VALUES/
 https://jeffly.cc/2025/12/07/postgresql/Query-Execution-Stages/
-https://jeffly.cc/2025/10/25/postgresql/Recovery/
 https://jeffly.cc/2025/11/02/postgresql/WAL-MODES/
 https://jeffly.cc/2025/12/06/postgresql/RD-Trees-for-Full-Text-Search/
 https://jeffly.cc/2025/01/15/database/Raft%E5%8D%8F%E8%AE%AE/

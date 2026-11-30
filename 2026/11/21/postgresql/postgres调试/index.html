@@ -20,27 +20,26 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"jeffly.cc","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"disqus","storage":true,"lazyload":false,"nav":{"disqus":{"text":"Disqus 评论","order":-1}},"enable":true,"activeClass":"disqus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="配置 123456git config --global user.name &quot;Jeffrey&quot;git config --global user.email &quot;jeffreyfly@icloud.com&quot;git config --global pull.rebase truegit config --global credential.helper sto">
+    <meta name="description" content="gdb挂载主进程   启动  12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点  123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProcessM">
 <meta property="og:type" content="article">
-<meta property="og:title" content="git">
-<meta property="og:url" content="https://jeffly.cc/2023/12/18/tools/git/index.html">
+<meta property="og:title" content="postgres调试">
+<meta property="og:url" content="https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/index.html">
 <meta property="og:site_name" content="Jeffly">
-<meta property="og:description" content="配置 123456git config --global user.name &quot;Jeffrey&quot;git config --global user.email &quot;jeffreyfly@icloud.com&quot;git config --global pull.rebase truegit config --global credential.helper sto">
+<meta property="og:description" content="gdb挂载主进程   启动  12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点  123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProcessM">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2023-12-17T19:57:11.000Z">
-<meta property="article:modified_time" content="2026-06-07T07:38:22.277Z">
+<meta property="article:published_time" content="2026-11-21T10:32:23.000Z">
+<meta property="article:modified_time" content="2026-11-21T10:41:14.268Z">
 <meta property="article:author" content="Jeffrey">
-<meta property="article:tag" content="GIT">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="https://jeffly.cc/2023/12/18/tools/git/">
+<link rel="canonical" href="https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://jeffly.cc/2023/12/18/tools/git/","path":"2023/12/18/tools/git/","title":"git"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/","path":"2026/11/21/postgresql/postgres调试/","title":"postgres调试"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>git | Jeffly</title>
+<title>postgres调试 | Jeffly</title>
   
 
 
@@ -174,7 +173,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">65</span>
+          <span class="site-state-item-count">67</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -217,7 +216,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://jeffly.cc/2023/12/18/tools/git/">
+    <link itemprop="mainEntityOfPage" href="https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.png">
@@ -230,12 +229,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="git | Jeffly">
+      <meta itemprop="name" content="postgres调试 | Jeffly">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          git
+          postgres调试
         </h1>
 
         <div class="post-meta-container">
@@ -246,16 +245,7 @@
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2023-12-18 03:57:11" itemprop="dateCreated datePublished" datetime="2023-12-18T03:57:11+08:00">2023-12-18</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/tools/" itemprop="url" rel="index"><span itemprop="name">tools</span></a>
-        </span>
+      <time title="Created: 2026-11-21 18:32:23" itemprop="dateCreated datePublished" datetime="2026-11-21T18:32:23+08:00">2026-11-21</time>
     </span>
 
   
@@ -274,8 +264,8 @@
       </span>
       <span class="post-meta-item-text">Disqus: </span>
     
-    <a title="disqus" href="/2023/12/18/tools/git/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2023/12/18/tools/git/" itemprop="commentCount"></span>
+    <a title="disqus" href="/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/11/21/postgresql/postgres调试/" itemprop="commentCount"></span>
     </a>
   </span>
   
@@ -289,32 +279,22 @@
     
     
     <div class="post-body" itemprop="articleBody"><ol>
-<li>配置 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Jeffrey&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;jeffreyfly@icloud.com&quot;</span></span><br><span class="line">git config --global pull.rebase <span class="literal">true</span></span><br><span class="line">git config --global credential.helper store</span><br><span class="line">git config --global push.default simple</span><br><span class="line">git config --global -l</span><br></pre></td></tr></table></figure></li>
-<li>合并提交（本地未push） <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git status</span><br><span class="line">git add -u</span><br><span class="line">git commit --amend --no-edit</span><br></pre></td></tr></table></figure></li>
-<li>commit 合并</li>
+<li>gdb挂载主进程</li>
 </ol>
 <ul>
-<li>方法1:  <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git rebase -i HEAD~3</span><br><span class="line"></span><br><span class="line">pick abc123 Commit message 1</span><br><span class="line">pick def456 Commit message 2</span><br><span class="line">pick 789abc Commit message 3</span><br></pre></td></tr></table></figure>
-  将你想合并的提交改为 squash 或简写 s，保留第一个 pick 不动：  <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">pick abc123 Commit message 1</span><br><span class="line">squash def456 Commit message 2</span><br><span class="line">squash 789abc Commit message 3</span><br></pre></td></tr></table></figure>
-  保存退出，Git 会让你编辑最终的 commit message，合并或者修改后保存即可。<br>  强行推送：  <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git push origin your-branch --force-with-lease</span><br></pre></td></tr></table></figure></li>
-<li>方法2  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"># 回到上一次 push 的状态（或者想作为基准的 commit）</span><br><span class="line">git reset --soft origin/your-branch</span><br><span class="line"># 或者 git reset --soft HEAD~N （如果你想数 N 个提交的话）</span><br><span class="line"></span><br><span class="line"># 将所有改动重新提交为一个 commit</span><br><span class="line">git commit -m &quot;合并后的 commit message&quot;</span><br><span class="line"></span><br><span class="line"># 推送到远程（已 push 的分支需要强制）</span><br><span class="line">git push --force-with-lease</span><br></pre></td></tr></table></figure></li>
+<li>启动  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
+<li>设置断点  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
+  Postmaster 还会创建其他子进程，因此未必第一次就跟到 startup。<code>detach-on-fork off</code> 会保留这些进程，<code>schedule-multiple on</code> 允许它们继续运行。命中 StartupProcessMain 后，可以设置：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
+  查看切换gdb管理的进程：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></li>
 </ul>
-<ol start="4">
-<li><p>忽略所有名为 build 的目录<br>编辑.gitignore 文件</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">保留仓库根目录下的 build/README.md</span><br><span class="line">build/</span><br><span class="line">**/build/*.log</span><br><span class="line"></span><br><span class="line">//任意层级 build 目录下的 README.md</span><br><span class="line">build/</span><br><span class="line">!**/build/</span><br><span class="line">!**/build/README.md</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>rebase</p>
- <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">git fetch origin</span><br><span class="line">git rebase origin/main</span><br><span class="line">git add xxx.cpp</span><br><span class="line">git rebase --<span class="built_in">continue</span> / abort</span><br><span class="line">git push --force-with-lease</span><br><span class="line">git push orign &lt;localbranch&gt;:&lt;remotebranch&gt;</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>把文件回退到它的上一次修改</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git checkout $(git log -n 1 --pretty=format:%H -- path/to/file) -- path/to/file</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>只查看发生变更的文件名（不看具体 diff 内容）</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">git diff --name-only           # 工作区 ↔ 暂存区</span><br><span class="line">git diff --staged --name-only  # 暂存区 vs HEAD</span><br><span class="line">git diff HEAD --name-only      # 工作区 vs HEAD</span><br><span class="line">git diff origin/main HEAD --name-only  # 远端分支 vs HEAD</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>更改作者</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git commit --amend --author=&quot;Your Name &lt;your@email.com&gt;&quot;</span><br></pre></td></tr></table></figure></li>
+<ol start="2">
+<li>gdb attach</li>
 </ol>
+<ul>
+<li>修改代码后编译安装、启动<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
+<li>查找attach 进程，比如startup<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
+然后<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
+</ul>
 
     </div>
 
@@ -323,21 +303,18 @@
     
 
     <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/GIT/" rel="tag"># GIT</a>
-          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/11/06/tools/docker-compose/" rel="prev" title="docker compose">
-                  <i class="fa fa-angle-left"></i> docker compose
+                <a href="/2026/07/17/postgresql-source/LSN-in-WAL/" rel="prev" title="LSN in WAL">
+                  <i class="fa fa-angle-left"></i> LSN in WAL
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/01/05/python/about-pytest/" rel="next" title="About pytest">
-                  About pytest <i class="fa fa-angle-right"></i>
+                <a href="/2026/11/21/postgresql/wal%E6%97%A5%E5%BF%97%E8%A7%A3%E6%9E%90/" rel="next" title="wal日志解析">
+                  wal日志解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
