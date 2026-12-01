@@ -3918,11 +3918,14 @@
 然后<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
 </ul>
 ]]></content>
+      <categories>
+        <category>postgresql</category>
+      </categories>
   </entry>
   <entry>
     <title>wal日志解析</title>
     <url>/2026/11/21/postgresql/wal%E6%97%A5%E5%BF%97%E8%A7%A3%E6%9E%90/</url>
-    <content><![CDATA[<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF7C8, prev 0/016EF740, desc: CHECKPOINT_REDO wal_level replica; checksums onrmgr: Standby     len (rec/tot):     54/    54, tx:        656, lsn: 0/016EF7F0, prev 0/016EF7C8, desc: RUNNING_XACTS nextXid 657 latestCompletedXid 655 oldestRunningXid 656; 1 xacts: 656</span><br><span class="line">rmgr: XLOG        len (rec/tot):    130/   130, tx:        656, lsn: 0/016EF828, prev 0/016EF7F0, desc: CHECKPOINT_ONLINE redo 0/016EF7C8; tli 1; prev tli 1; fpw true; wal_level replica; logical decoding false; xid 0:657; oid 20192; multi 1; offset 1; oldest xid 656 in DB 1; oldest multi 1 in DB 1; oldest/newest commit timestamp xid: 0/0; oldest running xid 656; checksums on; onlinermgr: Database    len (rec/tot):     42/    42, tx:        656, lsn: 0/016EF8B0, prev 0/016EF828, desc: CREATE_FILE_COPY copy dir 1663/1 to 1663/4rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF8E0, prev 0/016EF8B0, desc: CHECKPOINT_REDO wal_level replica; checksums on</span><br></pre></td></tr></table></figure>
+    <content><![CDATA[<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF7C8, prev 0/016EF740, desc: CHECKPOINT_REDO wal_level replica; checksums on</span><br><span class="line">rmgr: Standby     len (rec/tot):     54/    54, tx:        656, lsn: 0/016EF7F0, prev 0/016EF7C8, desc: RUNNING_XACTS nextXid 657 latestCompletedXid 655 oldestRunningXid 656; 1 xacts: 656</span><br><span class="line">rmgr: XLOG        len (rec/tot):    130/   130, tx:        656, lsn: 0/016EF828, prev 0/016EF7F0, desc: CHECKPOINT_ONLINE redo 0/016EF7C8; tli 1; prev tli 1; fpw true; wal_level replica; logical decoding false; xid 0:657; oid 20192; multi 1; offset 1; oldest xid 656 in DB 1; oldest multi 1 in DB 1; oldest/newest commit timestamp xid: 0/0; oldest running xid 656; checksums on; online</span><br><span class="line">rmgr: Database    len (rec/tot):     42/    42, tx:        656, lsn: 0/016EF8B0, prev 0/016EF828, desc: CREATE_FILE_COPY copy dir 1663/1 to 1663/4</span><br><span class="line">rmgr: XLOG        len (rec/tot):     34/    34, tx:        656, lsn: 0/016EF8E0, prev 0/016EF8B0, desc: CHECKPOINT_REDO wal_level replica; checksums on</span><br></pre></td></tr></table></figure>
 <h2 id="通用字段"><a href="#通用字段" class="headerlink" title="通用字段"></a>通用字段</h2><table>
 <thead>
 <tr>
@@ -3984,5 +3987,146 @@
 </tr>
 </tbody></table>
 ]]></content>
+      <categories>
+        <category>postgresql</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>GDB 实战：条件断点、观察点与便利变量</title>
+    <url>/2026/11/14/debug/gdb-conditional-breakpoints/</url>
+    <content><![CDATA[<p>本文整理自 PostgreSQL 源码调试讨论，重点是条件断点、观察点与 GDB 便利变量。这里的“条件变量”指用于断点条件的程序变量或 GDB 便利变量，不是线程同步中的 condition variable。</p>
+<h2 id="1-四种机制各管什么"><a href="#1-四种机制各管什么" class="headerlink" title="1. 四种机制各管什么"></a>1. 四种机制各管什么</h2><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>作用</th>
+<th>典型命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>条件断点</td>
+<td>到达指定代码位置，条件为真时停下</td>
+<td>break file.c:123 if ptr &#x3D;&#x3D; 0</td>
+</tr>
+<tr>
+<td>观察点</td>
+<td>被观察表达式的值变化时停下</td>
+<td>watch -location ptr</td>
+</tr>
+<tr>
+<td>断点命令列表</td>
+<td>命中后自动打印、查看调用栈或继续</td>
+<td>commands 1</td>
+</tr>
+<tr>
+<td>GDB 便利变量</td>
+<td>在调试器中保存值或地址</td>
+<td>set $ptr_addr &#x3D; &amp;ptr</td>
+</tr>
+</tbody></table>
+<p>condition 本身不持续监视变量。它给断点或观察点增加过滤条件。</p>
+<h2 id="2-条件断点：在某处检查状态"><a href="#2-条件断点：在某处检查状态" class="headerlink" title="2. 条件断点：在某处检查状态"></a>2. 条件断点：在某处检查状态</h2><p>创建时指定条件：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">break some_function if count == 10</span><br><span class="line">break file.c:123 if ptr == 0</span><br></pre></td></tr></table></figure>
+
+<p>给已有断点增加或替换条件，以下假定编号为 1：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">condition 1 count == 10</span><br><span class="line">info breakpoints</span><br></pre></td></tr></table></figure>
+
+<p>删除条件、保留断点：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">condition 1</span><br></pre></td></tr></table></figure>
+
+<p>局部变量也能用于条件，但必须在断点位置可见，而且已经初始化。函数入口处不适合检查函数体里尚未初始化的局部变量。优化构建可能让变量显示为 optimized out；源码调试优先使用带调试信息的低优化构建。</p>
+<p>需要访问字段时，先保护空指针：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">break file.c:123 if ptr != 0 &amp;&amp; ptr-&gt;state == 3</span><br></pre></td></tr></table></figure>
+
+<p>条件表达式尽量使用简单比较和字段读取。调用被调试程序中的函数可能产生副作用，尤其在数据库后端现场应谨慎。</p>
+<h2 id="3-观察点：抓住指针被改为空的写入"><a href="#3-观察点：抓住指针被改为空的写入" class="headerlink" title="3. 观察点：抓住指针被改为空的写入"></a>3. 观察点：抓住指针被改为空的写入</h2><p>“执行到这里发现已经为空”与“谁把它改为空”是两个问题。前者用条件断点，后者用观察点。</p>
+<p>先停在局部变量 ptr 已初始化且仍有效的位置：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">watch -location ptr</span><br></pre></td></tr></table></figure>
+
+<p>GDB 会打印新观察点编号。假设编号是 2：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">condition 2 ptr == 0</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
+
+<p>这种条件依赖变量名的上下文。若需要固定观察这个具体局部变量的存储位置，采用下一节的地址写法。</p>
+<p>watch 默认在表达式值发生变化时报告。指针已经为零、再次写入零，通常不会按“值变化”报告；需要观察所有写访问时应另行考虑硬件访问观察点及平台支持。</p>
+<h2 id="4-GDB-便利变量：保存局部指针变量的地址"><a href="#4-GDB-便利变量：保存局部指针变量的地址" class="headerlink" title="4. GDB 便利变量：保存局部指针变量的地址"></a>4. GDB 便利变量：保存局部指针变量的地址</h2><p>在 ptr 有效的位置执行：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">set $ptr_addr = &amp;ptr</span><br><span class="line">watch -location *$ptr_addr</span><br></pre></td></tr></table></figure>
+
+<p>假设新观察点编号为 2：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">condition 2 *$ptr_addr == 0</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
+
+<p>这里：</p>
+<ul>
+<li>ptr 是程序里的指针变量。</li>
+<li>&amp;ptr 是保存这个指针值的存储位置。</li>
+<li>$ptr_addr 是 GDB 自己保存的便利变量，通常会保留表达式类型。</li>
+<li>*$ptr_addr 读取该存储位置中的当前指针值。</li>
+</ul>
+<p>如果 ptr 原来非空，这套命令可以在该存储位置的指针值变成零时停下。硬件观察点通常在修改指令执行后报告，因此查看源码时可能已经位于下一行。</p>
+<p>停住后检查：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">bt</span><br><span class="line">p *$ptr_addr</span><br><span class="line">list</span><br></pre></td></tr></table></figure>
+
+<h3 id="保存地址与保存值的区别"><a href="#保存地址与保存值的区别" class="headerlink" title="保存地址与保存值的区别"></a>保存地址与保存值的区别</h3><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">set $saved_ptr = ptr</span><br><span class="line">set $ptr_addr = &amp;ptr</span><br></pre></td></tr></table></figure>
+
+<p>$saved_ptr 保存设置时的指针值，是一个快照，不会随 ptr 改变；$ptr_addr 保存 ptr 自身的地址，解引用它才读取 ptr 的当前值。</p>
+<h3 id="三种-watch-写法的区别"><a href="#三种-watch-写法的区别" class="headerlink" title="三种 watch 写法的区别"></a>三种 watch 写法的区别</h3><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>观察内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>watch ptr</td>
+<td>指针表达式的值</td>
+</tr>
+<tr>
+<td>watch *ptr</td>
+<td>ptr 指向对象的值</td>
+</tr>
+<tr>
+<td>watch -location *$ptr_addr</td>
+<td>固定存储位置中的指针值</td>
+</tr>
+</tbody></table>
+<p>固定地址不会延长变量的生命周期。函数返回后，局部变量的栈地址可能被复用；对象释放后，字段地址也可能被复用。此时应删除观察点，在下一次有效调用中重新获取地址：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">delete 2</span><br></pre></td></tr></table></figure>
+
+<p>固定地址还只对应选中的那次调用，不能自动代表递归或后续调用中的同名局部变量。</p>
+<h2 id="5-commands：条件满足后自动做什么"><a href="#5-commands：条件满足后自动做什么" class="headerlink" title="5. commands：条件满足后自动做什么"></a>5. commands：条件满足后自动做什么</h2><p>下面以 PostgreSQL 的 exec_simple_query 为例。假设断点 1 已存在：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">commands 1</span><br><span class="line">  silent</span><br><span class="line">  printf &quot;SQL: %s\n&quot;, query_string</span><br><span class="line">  bt 3</span><br><span class="line">  continue</span><br><span class="line">end</span><br></pre></td></tr></table></figure>
+
+<p>silent 只隐藏默认的断点命中提示，不表示“不暂停”。命中后仍会执行命令列表，最后的 continue 才让进程自动恢复。</p>
+<p>commands 可以与 condition 配合：条件决定是否触发，commands 决定触发后做什么。省略 commands 的编号时默认作用于最近创建的断点，实际操作建议显式写编号。</p>
+<p>定义完命令列表后，若当前进程处于暂停状态，还需在普通 GDB 提示符下执行一次 continue。</p>
+<p>清空自动命令：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">commands 1</span><br><span class="line">end</span><br></pre></td></tr></table></figure>
+
+<h3 id="输入时的提示符"><a href="#输入时的提示符" class="headerlink" title="输入时的提示符"></a>输入时的提示符</h3><p>输入 commands 1 后，GDB 会用 &gt; 提示逐行输入，独占一行的 end 结束列表。提示符不用自己输入。在 &gt; 后输入 c，只会把 continue 的缩写加入列表，不会立即恢复进程。</p>
+<p>若多行粘贴被终端合并成一行，按 Ctrl+C 取消本次输入，再逐行输入。若该终端会持续合并粘贴，也可把命令保存成文件，用 source 文件路径加载。</p>
+<h2 id="6-常用管理命令"><a href="#6-常用管理命令" class="headerlink" title="6. 常用管理命令"></a>6. 常用管理命令</h2><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">info breakpoints</span><br><span class="line">disable 1</span><br><span class="line">enable 1</span><br><span class="line">ignore 1 99</span><br><span class="line">condition 1</span><br><span class="line">delete 1</span><br><span class="line">show convenience</span><br></pre></td></tr></table></figure>
+
+<p>ignore 1 99 表示忽略断点 1 的后续 99 次命中；存在忽略计数时，先消耗忽略次数，再考虑条件。</p>
+<p>硬件观察点数量和支持的长度有限。确认 GDB 是否提示 Hardware watchpoint；软件观察点可能明显拖慢程序，不宜默认视为与硬件观察点同样低开销。</p>
+<h2 id="7-PostgreSQL-现场使用顺序"><a href="#7-PostgreSQL-现场使用顺序" class="headerlink" title="7. PostgreSQL 现场使用顺序"></a>7. PostgreSQL 现场使用顺序</h2><ol>
+<li>在保持打开的 psql 连接中执行 SELECT pg_backend_pid();。</li>
+<li>GDB attach 到这个连接的 backend。</li>
+<li>在目标函数或源码行停下，确认局部变量已经初始化。</li>
+<li>设置条件断点，或保存地址后设置观察点。</li>
+<li>continue，再从原 psql 连接触发目标 SQL。</li>
+<li>命中后查看调用栈、变量和源码。</li>
+<li>局部变量生命周期结束前后，及时清理固定地址观察点。</li>
+</ol>
+<p>断点和观察点必须作用于真正执行目标逻辑的进程。连接 backend、checkpointer 和 walwriter 是不同进程；附加到其中一个，不会自动监视其他进程。</p>
+<h2 id="速查"><a href="#速查" class="headerlink" title="速查"></a>速查</h2><figure class="highlight text"><table><tr><td class="code"><pre><span class="line"># 到某行时 ptr 已为空</span><br><span class="line">break file.c:123 if ptr == 0</span><br><span class="line"></span><br><span class="line"># 抓局部指针变空：先停在变量有效的位置</span><br><span class="line">set $ptr_addr = &amp;ptr</span><br><span class="line">watch -location *$ptr_addr</span><br><span class="line"></span><br><span class="line"># 将 N 换成 GDB 返回的观察点编号</span><br><span class="line">condition N *$ptr_addr == 0</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
+
+<p>命令中的文件名、变量名和编号是示例，需要按现场替换。</p>
+]]></content>
+      <categories>
+        <category>debug</category>
+      </categories>
+      <tags>
+        <tag>gdb</tag>
+        <tag>PostgreSQL</tag>
+      </tags>
   </entry>
 </search>

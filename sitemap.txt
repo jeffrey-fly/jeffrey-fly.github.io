@@ -1,6 +1,7 @@
-https://jeffly.cc/2023/12/17/tools/git/
 https://jeffly.cc/2026/11/21/postgresql/wal%E6%97%A5%E5%BF%97%E8%A7%A3%E6%9E%90/
 https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/
+https://jeffly.cc/2026/11/14/debug/gdb-conditional-breakpoints/
+https://jeffly.cc/2023/12/17/tools/git/
 https://jeffly.cc/2025/10/24/postgresql/Recovery/
 https://jeffly.cc/2024/06/30/postgresql/Install-postgres-from-codes-in-linux/
 https://jeffly.cc/2026/01/16/database/BTree-vs-LSMTree/
