@@ -137,7 +137,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/docs/index.html</loc>
+    <loc>https://jeffly.cc/categories/index.html</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -146,7 +146,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/categories/index.html</loc>
+    <loc>https://jeffly.cc/docs/index.html</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -191,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2026/01/12/postgresql/how-to-use-pg-stat-statements-extension/</loc>
+    <loc>https://jeffly.cc/2025/12/25/postgresql/dont-give-postgres-too-much-memory/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -200,7 +200,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/12/25/postgresql/dont-give-postgres-too-much-memory/</loc>
+    <loc>https://jeffly.cc/2026/01/12/postgresql/how-to-use-pg-stat-statements-extension/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -236,24 +236,6 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2026/04/08/program/TOPOSORT/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jeffly.cc/2026/03/18/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://jeffly.cc/2024/01/04/python/about-pytest/</loc>
     
     <lastmod>2026-06-07</lastmod>
@@ -264,6 +246,24 @@
   
   <url>
     <loc>https://jeffly.cc/2022/06/20/python/python-tricks/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jeffly.cc/2026/04/08/program/TOPOSORT/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jeffly.cc/2026/03/18/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -344,7 +344,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2024/12/31/postgresql/Buffer-Bulk-Eviction/</loc>
+    <loc>https://jeffly.cc/2025/04/03/postgresql/Checkpoint/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -353,7 +353,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/04/03/postgresql/Checkpoint/</loc>
+    <loc>https://jeffly.cc/2024/12/31/postgresql/Buffer-Bulk-Eviction/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -398,15 +398,6 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/02/27/postgresql/Logging/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://jeffly.cc/2025/09/03/postgresql/Lock/</loc>
     
     <lastmod>2026-06-07</lastmod>
@@ -416,7 +407,25 @@
   </url>
   
   <url>
+    <loc>https://jeffly.cc/2025/02/27/postgresql/Logging/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://jeffly.cc/2025/12/19/postgresql/NULL-VALUES/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jeffly.cc/2025/12/07/postgresql/Query-Execution-Stages/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -443,15 +452,6 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/12/07/postgresql/Query-Execution-Stages/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://jeffly.cc/2026/05/23/postgresql-source/Dynamic-hash-in-postgresql/</loc>
     
     <lastmod>2026-06-07</lastmod>
@@ -470,7 +470,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/11/08/database/SSTables-and-LSM-Trees/</loc>
+    <loc>https://jeffly.cc/2025/06/04/database/TPCC/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -488,7 +488,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/06/04/database/TPCC/</loc>
+    <loc>https://jeffly.cc/2025/11/08/database/SSTables-and-LSM-Trees/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -507,15 +507,6 @@
   
   <url>
     <loc>https://jeffly.cc/2026/01/11/database/%E4%B8%80%E8%87%B4%E6%80%A7hash/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jeffly.cc/2026/02/24/life/begin2026/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -551,15 +542,6 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2026/03/01/debug/how-to-use-addr2line/</loc>
-    
-    <lastmod>2026-06-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://jeffly.cc/2025/01/23/debug/gdb%E8%B0%83%E8%AF%95%E6%94%B9%E5%8F%98%E8%BF%94%E5%9B%9E%E5%80%BC/</loc>
     
     <lastmod>2026-06-07</lastmod>
@@ -570,6 +552,15 @@
   
   <url>
     <loc>https://jeffly.cc/2025/08/05/debug/io/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jeffly.cc/2026/03/01/debug/how-to-use-addr2line/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -596,6 +587,15 @@
   </url>
   
   <url>
+    <loc>https://jeffly.cc/2026/03/16/debug/%E7%90%86%E8%A7%A3-TCP-write-%E9%98%BB%E5%A1%9E%E4%B8%8E%E4%BF%A1%E5%8F%B7%E6%89%93%E6%96%AD/</loc>
+    
+    <lastmod>2026-06-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://jeffly.cc/2025/08/13/debug/%E6%80%A7%E8%83%BD%E8%B0%83%E8%AF%95/</loc>
     
     <lastmod>2026-06-07</lastmod>
@@ -605,7 +605,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2026/03/16/debug/%E7%90%86%E8%A7%A3-TCP-write-%E9%98%BB%E5%A1%9E%E4%B8%8E%E4%BF%A1%E5%8F%B7%E6%89%93%E6%96%AD/</loc>
+    <loc>https://jeffly.cc/2026/02/24/life/begin2026/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -623,7 +623,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2025/07/10/database/B%E6%A0%91%E7%B4%A2%E5%BC%95/</loc>
+    <loc>https://jeffly.cc/2026/02/01/database/CAP%E7%90%86%E8%AE%BA/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -632,7 +632,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/2026/02/01/database/CAP%E7%90%86%E8%AE%BA/</loc>
+    <loc>https://jeffly.cc/2025/07/10/database/B%E6%A0%91%E7%B4%A2%E5%BC%95/</loc>
     
     <lastmod>2026-06-07</lastmod>
     
@@ -708,13 +708,6 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/tags/travel/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://jeffly.cc/tags/asan/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -779,6 +772,13 @@
   
   <url>
     <loc>https://jeffly.cc/tags/tcp/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://jeffly.cc/tags/travel/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -948,14 +948,14 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/categories/life/</loc>
+    <loc>https://jeffly.cc/categories/debug/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://jeffly.cc/categories/debug/</loc>
+    <loc>https://jeffly.cc/categories/life/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -976,7 +976,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/categories/postgresql-source/</loc>
+    <loc>https://jeffly.cc/categories/python/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -990,7 +990,7 @@
   </url>
   
   <url>
-    <loc>https://jeffly.cc/categories/python/</loc>
+    <loc>https://jeffly.cc/categories/postgresql-source/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
