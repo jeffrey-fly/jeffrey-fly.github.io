@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"jeffly.cc","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"disqus","storage":true,"lazyload":false,"nav":{"disqus":{"text":"Disqus 评论","order":-1}},"enable":true,"activeClass":"disqus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="gdb挂载主进程   启动  12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点  123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProcessM">
+    <meta name="description" content="gdb挂载主进程   启动   12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点   123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProces">
 <meta property="og:type" content="article">
 <meta property="og:title" content="postgres调试">
 <meta property="og:url" content="https://jeffly.cc/2026/11/21/postgresql/postgres%E8%B0%83%E8%AF%95/index.html">
 <meta property="og:site_name" content="Jeffly">
-<meta property="og:description" content="gdb挂载主进程   启动  12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点  123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProcessM">
+<meta property="og:description" content="gdb挂载主进程   启动   12gdb --args &#x2F;你的安装目录&#x2F;bin&#x2F;postgres \-D &#x2F;home&#x2F;gujinfei&#x2F;codes&#x2F;postgres&#x2F;debug&#x2F;data 设置断点   123456set follow-fork-mode childset detach-on-fork offset schedule-multiple onbreak StartupProces">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-21T10:32:23.000Z">
-<meta property="article:modified_time" content="2026-11-30T23:18:00.874Z">
+<meta property="article:modified_time" content="2026-12-02T14:12:50.295Z">
 <meta property="article:author" content="Jeffrey">
 <meta name="twitter:card" content="summary">
 
@@ -291,18 +291,57 @@
 <li>gdb挂载主进程</li>
 </ol>
 <ul>
-<li>启动  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
-<li>设置断点  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
-  Postmaster 还会创建其他子进程，因此未必第一次就跟到 startup。<code>detach-on-fork off</code> 会保留这些进程，<code>schedule-multiple on</code> 允许它们继续运行。命中 StartupProcessMain 后，可以设置：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
-  查看切换gdb管理的进程：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></li>
+<li><p>启动</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
+<li><p>设置断点</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th><code>fork()</code> 后的效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>follow-fork-mode child</code></td>
+<td>GDB 把新子进程选为当前调试进程</td>
+</tr>
+<tr>
+<td><code>detach-on-fork off</code></td>
+<td>父、子进程都留在 GDB 控制下</td>
+</tr>
+<tr>
+<td><code>schedule-multiple on</code></td>
+<td><code>continue</code> 时，GDB 允许父、子进程一起运行</td>
+</tr>
+<tr>
+<td><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure></td>
+<td></td>
+</tr>
+<tr>
+<td>查看切换gdb管理的进程：</td>
+<td></td>
+</tr>
+<tr>
+<td><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></td>
+<td></td>
+</tr>
+</tbody></table>
+</li>
+<li><p>其他进程继续运行</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">detach inferiors 1-6</span><br><span class="line">info inferiors</span><br></pre></td></tr></table></figure>
+<p>  后续子进程继续运行：</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode parent</span><br><span class="line">set detach-on-fork on</span><br></pre></td></tr></table></figure></li>
 </ul>
 <ol start="2">
 <li>gdb attach</li>
 </ol>
 <ul>
-<li>修改代码后编译安装、启动<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
-<li>查找attach 进程，比如startup<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
-然后<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
+<li>修改代码后编译安装、启动  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
+<li>查找attach 进程，比如startup  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
+
+
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
 </ul>
 
     </div>

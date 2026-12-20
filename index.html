@@ -544,18 +544,57 @@ mjx-container[display="true"] + br {
 <li>gdb挂载主进程</li>
 </ol>
 <ul>
-<li>启动  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
-<li>设置断点  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
-  Postmaster 还会创建其他子进程，因此未必第一次就跟到 startup。<code>detach-on-fork off</code> 会保留这些进程，<code>schedule-multiple on</code> 允许它们继续运行。命中 StartupProcessMain 后，可以设置：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure>
-  查看切换gdb管理的进程：  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></li>
+<li><p>启动</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gdb --args /你的安装目录/bin/postgres \</span><br><span class="line">-D /home/gujinfei/codes/postgres/debug/data</span><br></pre></td></tr></table></figure></li>
+<li><p>设置断点</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode child</span><br><span class="line">set detach-on-fork off</span><br><span class="line">set schedule-multiple on</span><br><span class="line"></span><br><span class="line">break StartupProcessMain</span><br><span class="line">run</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th><code>fork()</code> 后的效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>follow-fork-mode child</code></td>
+<td>GDB 把新子进程选为当前调试进程</td>
+</tr>
+<tr>
+<td><code>detach-on-fork off</code></td>
+<td>父、子进程都留在 GDB 控制下</td>
+</tr>
+<tr>
+<td><code>schedule-multiple on</code></td>
+<td><code>continue</code> 时，GDB 允许父、子进程一起运行</td>
+</tr>
+<tr>
+<td><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">continue</span><br></pre></td></tr></table></figure></td>
+<td></td>
+</tr>
+<tr>
+<td>查看切换gdb管理的进程：</td>
+<td></td>
+</tr>
+<tr>
+<td><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">info inferiors</span><br><span class="line">inferior 编号</span><br></pre></td></tr></table></figure></td>
+<td></td>
+</tr>
+</tbody></table>
+</li>
+<li><p>其他进程继续运行</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">detach inferiors 1-6</span><br><span class="line">info inferiors</span><br></pre></td></tr></table></figure>
+<p>  后续子进程继续运行：</p>
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">set follow-fork-mode parent</span><br><span class="line">set detach-on-fork on</span><br></pre></td></tr></table></figure></li>
 </ul>
 <ol start="2">
 <li>gdb attach</li>
 </ol>
 <ul>
-<li>修改代码后编译安装、启动<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
-<li>查找attach 进程，比如startup<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
-然后<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
+<li>修改代码后编译安装、启动  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">raise(SIGSTOP);</span><br></pre></td></tr></table></figure></li>
+<li>查找attach 进程，比如startup  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ps -eo pid,ppid,stat,args | rg &#x27;postgres.*startup&#x27;</span><br><span class="line">gdb -p &lt;startup进程PID&gt;</span><br></pre></td></tr></table></figure>
+
+
+  <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">break PerformWalRecovery</span><br><span class="line">break TrimCLOG</span><br><span class="line">handle SIGCONT nostop noprint pass</span><br><span class="line">signal SIGCONT</span><br></pre></td></tr></table></figure></li>
 </ul>
 
       
@@ -1039,7 +1078,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2026-06-11 13:43:33" itemprop="dateCreated datePublished" datetime="2026-06-11T13:43:33+08:00">2026-06-11</time>
+      <time title="Created: 2026-06-11 05:43:33" itemprop="dateCreated datePublished" datetime="2026-06-11T05:43:33+08:00">2026-06-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1189,7 +1228,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2026-05-23 23:46:33" itemprop="dateCreated datePublished" datetime="2026-05-23T23:46:33+08:00">2026-05-23</time>
+      <time title="Created: 2026-05-23 15:46:33" itemprop="dateCreated datePublished" datetime="2026-05-23T15:46:33+08:00">2026-05-23</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1404,7 +1443,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2026-04-08 22:17:47" itemprop="dateCreated datePublished" datetime="2026-04-08T22:17:47+08:00">2026-04-08</time>
+      <time title="Created: 2026-04-08 14:17:47" itemprop="dateCreated datePublished" datetime="2026-04-08T14:17:47+08:00">2026-04-08</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1525,7 +1564,7 @@ mjx-container[display="true"] + br {
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://jeffly.cc/2026/03/19/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/">
+    <link itemprop="mainEntityOfPage" href="https://jeffly.cc/2026/03/18/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.png">
@@ -1543,7 +1582,7 @@ mjx-container[display="true"] + br {
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/03/19/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/" class="post-title-link" itemprop="url">多核并发与屏障</a>
+          <a href="/2026/03/18/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/" class="post-title-link" itemprop="url">多核并发与屏障</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1554,7 +1593,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2026-03-19 01:15:06" itemprop="dateCreated datePublished" datetime="2026-03-19T01:15:06+08:00">2026-03-19</time>
+      <time title="Created: 2026-03-18 17:15:06" itemprop="dateCreated datePublished" datetime="2026-03-18T17:15:06+08:00">2026-03-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1575,8 +1614,8 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">Disqus: </span>
     
-    <a title="disqus" href="/2026/03/19/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/#disqus_thread" itemprop="discussionUrl">
-      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/03/19/program/多核并发与屏障/" itemprop="commentCount"></span>
+    <a title="disqus" href="/2026/03/18/program/%E5%A4%9A%E6%A0%B8%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B1%8F%E9%9A%9C/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/03/18/program/多核并发与屏障/" itemprop="commentCount"></span>
     </a>
   </span>
   
